@@ -1,0 +1,8 @@
+# 避免誤將大型原始資料檔上傳至 GitHub
+*.csv
+*.zip
+
+# 系統暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini

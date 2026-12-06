@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WRA 日裔美國人拘留營名冊 — 資料視覺化互動網頁集</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .card-desc {
+      margin: 0 0 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WRA 日裔資料集 — 互動式堆疊長條圖視覺化</h1>
+      <p>點選下方任一主題頁面後，依頁面提示上傳本機 CSV 資料檔，即可於瀏覽器內直接產生互動式圖表（所有運算皆在本機端執行，不上傳資料）。</p>
+    </header>
+
+    <div class="cards">
+      <a class="card" href="./wra_age_top10_occupations.html">
+        <div class="card-top">
+          <span class="card-title">1. 各年齡前 10 大職業分布（一個年齡一張表）</span>
+          <span class="tag">需上傳：主資料集 CSV + cl_251.csv</span>
+        </div>
+        <p class="card-desc">
+          依單一年齡分卡呈現該年齡日本人從事人數最多的前 10 大職業，支援依性別、職業順位、出生地群組或營區進行堆疊，並自動補回前導零與還原 Excel 日期格式代碼。
+        </p>
+        <div class="card-meta">檔案：<code>wra_age_top10_occupations.html</code></div>
+      </a>
+
+      <a class="card" href="./wra_age_birthplace_distribution.html">
+        <div class="card-top">
+          <span class="card-title">2. 各年齡出生地分布（一個年齡一張表）</span>
+          <span class="tag">需上傳：主資料集 CSV</span>
+        </div>
+        <p class="card-desc">
+          依單一年齡分卡呈現各年齡日裔人口的出生地（<code>w_birthplace</code>）分布狀況，可切換詳細出生地或美國本土／日本／夏威夷大區分組，並依性別、父母出生世代、營區或婚姻狀況堆疊。
+        </p>
+        <div class="card-meta">檔案：<code>wra_age_birthplace_distribution.html</code></div>
+      </a>
+
+      <a class="card" href="./wra_immigrant_occupations_age_composition.html">
+        <div class="card-top">
+          <span class="card-title">3. 日本移民代表性職業的年齡組成比較</span>
+          <span class="tag">需上傳：主資料集 CSV + cl_251.csv</span>
+        </div>
+        <p class="card-desc">
+          預設挑選課本經典五大日本移民職業（蔬菜自耕農、蔬菜農場工人、園丁、漁民、零售店經理），亦可自由搜尋勾選任意 2 個以上職業，比較各職業的年齡層結構、均齡／中位數年齡與世代分布差異。
+        </p>
+        <div class="card-meta">檔案：<code>wra_immigrant_occupations_age_composition.html</code></div>
+      </a>
+    </div>
+
+    <div class="note">
+      <strong>隱私與技術說明：</strong>所有 HTML 頁面皆為純前端零相依靜態網頁（無外部 CDN），資料透過瀏覽器本機 <code>File.slice()</code> 串流解析，不會傳送至任何伺服器，可直接部署於 GitHub Pages。
+    </div>
+  </div>
+</body>
+</html>
